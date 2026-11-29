@@ -109,7 +109,11 @@ const AssignmentHistory = () => {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    api.get('/staff/assignment-history').then(setEvents).catch((failure) => setError(failure.message));
+    let active = true;
+    api.get('/staff/assignment-history')
+      .then((items) => { if (active) setEvents(items); })
+      .catch((failure) => { if (active) setError(failure.message || 'Unable to load assignment history.'); });
+    return () => { active = false; };
   }, []);
 
   if (error) return <p role="alert" className="text-rose-700">{error}</p>;
