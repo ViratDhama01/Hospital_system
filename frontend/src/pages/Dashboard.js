@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Users, Calendar, Activity, CreditCard, RefreshCw, Stethoscope, X } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api';
 
 const formatMoney = (amount) => `₹${Number(amount || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
@@ -147,7 +147,7 @@ const Dashboard = () => {
           </div>
 
           <section className="card">
-            <div className="flex items-center justify-between mb-4"><div><h2 className="text-lg font-bold">Recently Registered Patients</h2><p className="text-sm text-slate-500">Registration times from the patient records</p></div><button onClick={() => navigate('/patients')} className="text-clinical-blue text-sm font-medium hover:underline">View patients</button></div>
+            <div className="flex items-center justify-between mb-4"><div><h2 className="text-lg font-bold">Recently Registered Patients</h2><p className="text-sm text-slate-500">Registration times from the patient records</p></div><Link to="/patients" className="text-clinical-blue text-sm font-medium hover:underline">View patients</Link></div>
             {(summary?.recent_patients || []).length === 0 ? <p className="py-6 text-center text-slate-500">No patient records yet.</p> : <div className="divide-y divide-slate-100">{summary.recent_patients.map((patient) => (
               <button key={patient.patient_id} onClick={() => navigate(`/patients/${patient.patient_id}`)} className="w-full py-3 flex items-center justify-between text-left hover:bg-slate-50 px-2 rounded">
                 <span className="font-medium text-clinical-dark">{patient.name}<span className="ml-2 text-xs font-normal text-slate-500">#{patient.patient_id}{patient.is_cured ? ' · Cured' : ''}</span></span><span className="text-sm text-slate-500">{relativeTime(patient.created_at)}</span>
