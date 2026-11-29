@@ -132,14 +132,15 @@ const Billing = () => {
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
             <div className="p-6 border-b border-slate-100 flex justify-between items-center">
               <h2 className="text-xl font-bold text-clinical-dark">Generate Invoice</h2>
-              <button onClick={() => setShowGenModal(false)} className="p-2 hover:bg-slate-100 rounded-full transition-colors">
+              <button type="button" aria-label="Close invoice creation" onClick={() => setShowGenModal(false)} className="p-2 hover:bg-slate-100 rounded-full transition-colors">
                 <X size={20} className="text-slate-400"/>
               </button>
             </div>
             <form onSubmit={handleGenerate} className="p-6 space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Appointment</label>
+                <label htmlFor="invoice-appointment" className="block text-xs font-bold text-slate-500 uppercase mb-1">Appointment</label>
                 <select
+                  id="invoice-appointment"
                   className="input-field"
                   value={genData.appointment_id}
                   onChange={e => setGenData({...genData, appointment_id: e.target.value})}
