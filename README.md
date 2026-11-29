@@ -64,6 +64,10 @@ npm start
 
 Open the [Medora frontend](http://localhost:3000) or the [FastAPI documentation](http://localhost:8000/docs). For local configuration, see [.env.example](.env.example).
 
+### Check the development services
+
+Run `docker compose ps` to see the app and database status. Open <http://localhost:8000/ping> to check that the API responds. If it does not, inspect the recent output with `docker compose logs --tail=100 app db`. Use the configured `APP_PORT` if you changed it.
+
 ### Stop the development services
 
 Stop the React server with Ctrl+C. From the repository root, run `docker compose down` to stop and remove the development containers while retaining the database volume.
