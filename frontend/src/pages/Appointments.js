@@ -190,8 +190,9 @@ const Appointments = () => {
             <form onSubmit={handleBook} className="p-6 space-y-4">
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Patient</label>
+                  <label htmlFor="booking-patient" className="block text-xs font-bold text-slate-500 uppercase mb-1">Patient</label>
                   <select
+                    id="booking-patient"
                     className="input-field"
                     value={bookingData.patient_id}
                     onChange={(e) => setBookingData({...bookingData, patient_id: e.target.value})}
@@ -202,8 +203,9 @@ const Appointments = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Doctor</label>
+                  <label htmlFor="booking-doctor" className="block text-xs font-bold text-slate-500 uppercase mb-1">Doctor</label>
                   <select
+                    id="booking-doctor"
                     className="input-field"
                     value={bookingData.doctor_id}
                     onChange={(e) => setBookingData({...bookingData, doctor_id: e.target.value, slot_time: ''})}
@@ -214,8 +216,9 @@ const Appointments = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Appointment date</label>
+                  <label htmlFor="booking-date" className="block text-xs font-bold text-slate-500 uppercase mb-1">Appointment date</label>
                   <input
+                    id="booking-date"
                     type="date"
                     className="input-field"
                     value={bookingData.appointment_date}
@@ -225,8 +228,9 @@ const Appointments = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Duration (Minutes)</label>
+                  <label htmlFor="booking-duration" className="block text-xs font-bold text-slate-500 uppercase mb-1">Duration (Minutes)</label>
                   <input
+                    id="booking-duration"
                     type="number"
                     className="input-field"
                     value={bookingData.duration_minutes}
@@ -238,8 +242,9 @@ const Appointments = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Available time slots</label>
+                  <label htmlFor="booking-slot" className="block text-xs font-bold text-slate-500 uppercase mb-1">Available time slots</label>
                   <select
+                    id="booking-slot"
                     className="input-field"
                     value={bookingData.slot_time}
                     onChange={(e) => setBookingData({...bookingData, slot_time: e.target.value})}
@@ -253,8 +258,9 @@ const Appointments = () => {
                   {!slotsLoading && bookingData.doctor_id && bookingData.appointment_date && !slotsError && availableSlots.length === 0 && <p className="mt-1 text-xs text-slate-500">No available slots for this date and duration.</p>}
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Appointment Category</label>
+                  <label htmlFor="booking-category" className="block text-xs font-bold text-slate-500 uppercase mb-1">Appointment Category</label>
                   <select
+                    id="booking-category"
                     className="input-field"
                     value={bookingData.category}
                     onChange={(e) => setBookingData({...bookingData, category: e.target.value})}
