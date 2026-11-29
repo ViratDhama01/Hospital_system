@@ -101,7 +101,7 @@ const PatientRegistry = () => {
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
             <div className="p-6 border-b border-slate-100 flex justify-between items-center">
               <h2 className="text-xl font-bold text-clinical-dark">Register Patient</h2>
-              <button onClick={closeRegistration} className="p-2 hover:bg-slate-100 rounded-full transition-colors">
+              <button type="button" aria-label="Close patient registration" onClick={closeRegistration} className="p-2 hover:bg-slate-100 rounded-full transition-colors">
                 <X size={20} className="text-slate-400"/>
               </button>
             </div>
@@ -191,7 +191,8 @@ const PatientRegistry = () => {
               <Search size={18}/>
             </div>
             <input
-              type="text"
+              type="search"
+              aria-label="Search patients by name, phone or ID"
               placeholder="Search by name, phone or ID..."
               className="input-field pl-10"
               value={searchTerm}
@@ -203,7 +204,7 @@ const PatientRegistry = () => {
               ['active', 'Active patients'], ['cured', 'Cured history'],
               ...(role === 'admin' ? [['archived', 'Archived']] : []),
             ].map(([status, label]) => (
-              <button key={status} onClick={() => selectStatus(status)} disabled={statusUpdating} className={`px-4 py-2 rounded-lg font-medium ${patientStatus === status ? 'bg-clinical-blue text-white' : 'border border-slate-200 text-slate-600'}`}>
+              <button type="button" key={status} aria-pressed={patientStatus === status} onClick={() => selectStatus(status)} disabled={statusUpdating} className={`px-4 py-2 rounded-lg font-medium ${patientStatus === status ? 'bg-clinical-blue text-white' : 'border border-slate-200 text-slate-600'}`}>
                 {label}
               </button>
             ))}
