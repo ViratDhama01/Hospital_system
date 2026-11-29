@@ -37,18 +37,20 @@ const EHR = () => {
 
       <div className="card">
         <div className="relative mb-5">
-          <Search size={18} className="absolute left-3 top-3 text-slate-400"/>
+          <Search aria-hidden="true" size={18} className="absolute left-3 top-3 text-slate-400"/>
           <input
             className="input-field pl-10"
+            type="search"
+            aria-label="Search patient records"
             placeholder={clinical ? 'Search by patient name, phone, or ID' : 'Search by patient name or ID'}
             value={search}
             onChange={(event) => setSearch(event.target.value)}
           />
         </div>
         {loading ? (
-          <p className="py-10 text-center text-slate-500">Loading patient records…</p>
+          <p role="status" className="py-10 text-center text-slate-500">Loading patient records…</p>
         ) : error ? (
-          <p className="py-10 text-center text-red-600">{error}</p>
+          <p role="alert" className="py-10 text-center text-red-600">{error}</p>
         ) : filtered.length === 0 ? (
           <p className="py-10 text-center text-slate-500">No patients match this search.</p>
         ) : (
