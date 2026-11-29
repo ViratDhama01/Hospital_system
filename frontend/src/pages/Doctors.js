@@ -86,7 +86,7 @@ const Doctors = () => {
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
             <div className="p-6 border-b border-slate-100 flex justify-between items-center">
               <h2 className="text-xl font-bold text-clinical-dark">Add New Doctor</h2>
-              <button onClick={() => setShowModal(false)} className="p-2 hover:bg-slate-100 rounded-full transition-colors">
+              <button type="button" aria-label="Close doctor registration" onClick={() => setShowModal(false)} className="p-2 hover:bg-slate-100 rounded-full transition-colors">
                 <X size={20} className="text-slate-400"/>
               </button>
             </div>
@@ -169,7 +169,7 @@ const Doctors = () => {
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
             <div className="p-6 border-b border-slate-100 flex justify-between items-center">
               <h2 className="text-xl font-bold text-clinical-dark">Remove doctor from active directory</h2>
-              <button onClick={() => setDoctorToArchive(null)} className="p-2 hover:bg-slate-100 rounded-full">
+              <button type="button" aria-label="Close doctor removal form" onClick={() => setDoctorToArchive(null)} className="p-2 hover:bg-slate-100 rounded-full">
                 <X size={20} className="text-slate-400"/>
               </button>
             </div>
@@ -198,7 +198,8 @@ const Doctors = () => {
               <Search size={18}/>
             </div>
             <input
-              type="text"
+              type="search"
+              aria-label="Search doctors by name or specialization"
               placeholder="Search by name or specialization..."
               className="input-field pl-10"
               value={searchTerm}
@@ -206,10 +207,10 @@ const Doctors = () => {
             />
           </div>
           <div className="flex gap-2">
-            <button onClick={() => setDirectoryStatus('active')} className={`px-4 py-2 rounded-lg font-medium ${directoryStatus === 'active' ? 'bg-clinical-blue text-white' : 'border border-slate-200 text-slate-600'}`}>
+            <button type="button" aria-pressed={directoryStatus === 'active'} onClick={() => setDirectoryStatus('active')} className={`px-4 py-2 rounded-lg font-medium ${directoryStatus === 'active' ? 'bg-clinical-blue text-white' : 'border border-slate-200 text-slate-600'}`}>
               Active
             </button>
-            <button onClick={() => setDirectoryStatus('archived')} className={`px-4 py-2 rounded-lg font-medium ${directoryStatus === 'archived' ? 'bg-clinical-blue text-white' : 'border border-slate-200 text-slate-600'}`}>
+            <button type="button" aria-pressed={directoryStatus === 'archived'} onClick={() => setDirectoryStatus('archived')} className={`px-4 py-2 rounded-lg font-medium ${directoryStatus === 'archived' ? 'bg-clinical-blue text-white' : 'border border-slate-200 text-slate-600'}`}>
               Removed / suspended
             </button>
           </div>
