@@ -11,6 +11,7 @@ const Reports = () => {
   const [footfall, setFootfall] = useState([]);
   const [peakHours, setPeakHours] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [reportError, setReportError] = useState('');
 
   useEffect(() => {
     fetchReports(true);
@@ -33,11 +34,12 @@ const Reports = () => {
         totalPatients: (await api.get('/patients/')).length || 0,
         outstanding: financials.outstanding || 0
       });
+      setReportError('');
       setFootfall(deptFootfall);
       setPeakHours(peakHoursData);
     } catch (error) {
       console.error('Failed to fetch reports:', error);
-      alert(error.message || 'Unable to load reports. Please try again.');
+      setReportError(error.message || 'Unable to load reports. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -65,6 +67,8 @@ const Reports = () => {
           </button>
         </div>
       </div>
+
+      {reportError && <p role="alert" className="text-sm text-rose-700">{reportError}</p>}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="card flex items-center gap-4">
