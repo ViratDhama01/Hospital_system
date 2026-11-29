@@ -166,6 +166,7 @@ const Layout = () => {
 
   return (
     <div className="flex h-screen bg-clinical-light">
+      <a href="#medora-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">Skip to main content</a>
       {/* Sidebar */}
       <aside className="w-64 bg-white border-r border-slate-200 flex flex-col">
         <div className="p-6 flex items-center gap-3">
@@ -173,7 +174,7 @@ const Layout = () => {
           <span className="text-xl font-bold text-clinical-dark tracking-tight">Medora</span>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-4 space-y-1">
+        <nav aria-label="Main navigation" className="flex-1 overflow-y-auto px-4 space-y-1">
           {menuItems.filter((item) => item.allowed(profile.role)).map((item) => (
             <Link
               key={item.name}
@@ -195,7 +196,7 @@ const Layout = () => {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col overflow-hidden">
+      <main id="medora-content" tabIndex={-1} className="flex-1 flex flex-col overflow-hidden">
         {/* Header */}
         <header className="h-16 bg-white border-b border-slate-200 px-8 flex items-center justify-between">
           {canRunOperations(profile.role) ? <div className="relative w-96" ref={searchRef}>
