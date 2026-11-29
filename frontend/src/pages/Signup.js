@@ -130,6 +130,7 @@ const Signup = () => {
         <h2 className="mb-4 text-lg font-bold">Staff accounts</h2>
         {loading ? <p role="status">Loading accounts…</p> : (
           <table className="w-full text-left text-sm">
+            <caption className="sr-only">Staff accounts and assigned roles</caption>
             <thead className="text-slate-600"><tr><th>Display name</th><th>Username</th><th>Role</th><th>Doctor profile</th><th>Assignment</th></tr></thead>
             <tbody className="divide-y divide-slate-100">
               {staff.map((account) => (
