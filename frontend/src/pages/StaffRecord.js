@@ -20,7 +20,7 @@ const StaffRecord = () => {
     ]).then(([patient, prescriptions, labs]) => {
       if (active) setRecord({ patient, prescriptions, labs });
     }).catch((failure) => {
-      if (active) setError(failure.message);
+      if (active) setError(failure.message || 'Unable to load the patient record.');
     });
     return () => { active = false; };
   }, [id]);
