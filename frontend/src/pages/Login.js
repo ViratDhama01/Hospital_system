@@ -37,11 +37,12 @@ const Login = () => {
           <p className="text-slate-500">Please sign in to your account</p>
         </div>
 
-        <form onSubmit={handleLogin} className="space-y-4">
+        <form onSubmit={handleLogin} aria-busy={loading} className="space-y-4">
           <div>
             <label htmlFor="login-username" className="block text-sm font-medium text-slate-700 mb-1">Username</label>
             <input
               id="login-username"
+              aria-describedby={error ? 'login-error' : undefined}
               autoComplete="username"
               type="text"
               value={username}
@@ -56,6 +57,7 @@ const Login = () => {
             <label htmlFor="login-password" className="block text-sm font-medium text-slate-700 mb-1">Password</label>
             <input
               id="login-password"
+              aria-describedby={error ? 'login-error' : undefined}
               autoComplete="current-password"
               type="password"
               value={password}
@@ -66,7 +68,7 @@ const Login = () => {
             />
           </div>
 
-          {error && <p role="alert" className="text-sm text-rose-700">{error}</p>}
+          {error && <p id="login-error" role="alert" className="text-sm text-rose-700">{error}</p>}
           <button
             type="submit"
             disabled={loading}
