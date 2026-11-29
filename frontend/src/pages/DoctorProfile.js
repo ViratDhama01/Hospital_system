@@ -39,15 +39,15 @@ const DoctorProfile = () => {
     }
   };
 
-  if (loading) return <div className="p-8 text-center">Loading profile...</div>;
+  if (loading) return <div role="status" className="p-8 text-center">Loading profile…</div>;
   if (!doctor) return <div className="p-8 text-center">Doctor not found.</div>;
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <button onClick={() => navigate('/doctors')} className="p-2 hover:bg-slate-100 rounded-full transition-colors">
-            <ArrowLeft size={20} />
+          <button type="button" aria-label="Back to doctors" onClick={() => navigate('/doctors')} className="p-2 hover:bg-slate-100 rounded-full transition-colors">
+            <ArrowLeft aria-hidden="true" size={20} />
           </button>
           <div>
             <h1 className="text-2xl font-bold text-clinical-dark">Dr. {doctor.name}</h1>
