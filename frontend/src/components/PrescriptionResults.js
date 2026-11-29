@@ -8,7 +8,7 @@ const PrescriptionResults = ({ prescriptions, labs, onAddPrescription, onAddLab 
           <h2 className="text-lg font-bold flex items-center gap-2">
             <Pill size={20} className="text-clinical-blue"/> Active Prescriptions
           </h2>
-          {onAddPrescription && <button onClick={onAddPrescription} className="btn-primary py-1 px-3 text-xs flex items-center gap-1">
+          {onAddPrescription && <button type="button" aria-label="Add prescription" onClick={onAddPrescription} className="btn-primary py-1 px-3 text-xs flex items-center gap-1">
             <Plus size={14}/> Add
           </button>}
         </div>
@@ -33,7 +33,7 @@ const PrescriptionResults = ({ prescriptions, labs, onAddPrescription, onAddLab 
           <h2 className="text-lg font-bold flex items-center gap-2">
             <FileText size={20} className="text-clinical-blue"/> Recent Lab Results
           </h2>
-          {onAddLab && <button onClick={onAddLab} className="btn-primary py-1 px-3 text-xs flex items-center gap-1">
+          {onAddLab && <button type="button" aria-label="Add lab result" onClick={onAddLab} className="btn-primary py-1 px-3 text-xs flex items-center gap-1">
             <Plus size={14}/> Add
           </button>}
         </div>
