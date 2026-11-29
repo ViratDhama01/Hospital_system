@@ -64,6 +64,10 @@ npm start
 
 Open the [Medora frontend](http://localhost:3000) or the [FastAPI documentation](http://localhost:8000/docs). For local configuration, see [.env.example](.env.example).
 
+### Stop the development services
+
+Stop the React server with Ctrl+C. From the repository root, run `docker compose down` to stop and remove the development containers while retaining the database volume.
+
 ## 🧩 How it fits together
 
 The Mac app opens Medora in a native window. The Docker app container serves both the React interface and FastAPI, and a separate container runs PostgreSQL.
