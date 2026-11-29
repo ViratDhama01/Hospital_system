@@ -121,7 +121,7 @@ const PatientProfile = () => {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <button onClick={() => navigate('/patients')} className="p-2 hover:bg-slate-100 rounded-full transition-colors">
+          <button type="button" aria-label="Back to patients" onClick={() => navigate('/patients')} className="p-2 hover:bg-slate-100 rounded-full transition-colors">
             <ArrowLeft size={20} />
           </button>
           <div>
@@ -228,7 +228,7 @@ const PatientProfile = () => {
               <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
                 <div className="p-6 border-b border-slate-100 flex justify-between items-center">
                   <h2 className="text-xl font-bold text-clinical-dark">Add EHR Record</h2>
-                  <button onClick={() => setShowAddNote(false)} className="p-2 hover:bg-slate-100 rounded-full transition-colors">
+                  <button type="button" aria-label="Close health record form" onClick={() => setShowAddNote(false)} className="p-2 hover:bg-slate-100 rounded-full transition-colors">
                     <X size={20} className="text-slate-400"/>
                   </button>
                 </div>
@@ -289,7 +289,7 @@ const PatientProfile = () => {
               <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
                 <div className="p-6 border-b border-slate-100 flex justify-between items-center">
                   <h2 className="text-xl font-bold text-clinical-dark">{showAddPrescription ? 'Add Prescription' : 'Add Lab Result'}</h2>
-                  <button onClick={() => { setShowAddPrescription(false); setShowAddLab(false); }} className="p-2 hover:bg-slate-100 rounded-full">
+                  <button type="button" aria-label={showAddPrescription ? 'Close prescription form' : 'Close lab result form'} onClick={() => { setShowAddPrescription(false); setShowAddLab(false); }} className="p-2 hover:bg-slate-100 rounded-full">
                     <X size={20} className="text-slate-400"/>
                   </button>
                 </div>
