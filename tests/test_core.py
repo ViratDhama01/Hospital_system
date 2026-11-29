@@ -1,15 +1,22 @@
-import unittest
 import os
-from core.patient_registry import PatientRegistry
-from core.queue_manager import QueueManager
-from core.models import Patient
-from db.database import db
+import unittest
+from unittest.mock import patch
+
+# Importing the core modules initializes their shared database singleton.
+with patch.dict(os.environ, {"DATABASE_URL": "", "HOSPITAL_DB_PATH": ":memory:"}):
+    from core.patient_registry import PatientRegistry
+    from core.queue_manager import QueueManager
+    from db.database import Database
+
 
 class TestHospitalCore(unittest.TestCase):
     def setUp(self):
-        # Clear tables before each test to ensure isolation
-        db.execute("DELETE FROM walk_in_queue")
-        db.execute("DELETE FROM patients")
+        database = Database(database_url="", db_path=":memory:")
+        self.addCleanup(database.close)
+        for module in ("patient_registry", "queue_manager", "notifications"):
+            database_patch = patch(f"core.{module}.db", database)
+            database_patch.start()
+            self.addCleanup(database_patch.stop)
 
     def test_patient_registration(self):
         registry = PatientRegistry()
